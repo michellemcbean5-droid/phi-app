@@ -18,7 +18,7 @@ export default function AnimatedPressable({ onPress, style, children, disabled, 
   };
 
   return (
-    <Pressable
+    <Pressable accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
       onPressIn={() => animateTo(scaleTo)}

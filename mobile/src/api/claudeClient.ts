@@ -1,23 +1,9 @@
-import useAPIKeyStore from '../store/apiKeyStore';
 import usePromoStore from '../store/promoStore';
 import { hasManagedAI } from '../utils/subscriptionGating';
+import { askAI, isAIConfigured } from './aiProviders';
 
-const ANTHROPIC_BASE = 'https://api.anthropic.com/v1';
-const PHI_MODEL = 'claude-haiku-4-5-20251001';
 const MANAGED_AI_PROXY_URL = process.env.EXPO_PUBLIC_MANAGED_AI_PROXY_URL ?? '';
 const MANAGED_AI_SHARED_SECRET = process.env.EXPO_PUBLIC_MANAGED_AI_SHARED_SECRET ?? '';
-
-const getApiKey = (): string => {
-  try {
-    const customerKey = useAPIKeyStore.getState().getEffectiveKey(
-      'anthropicKey',
-      process.env.EXPO_PUBLIC_ANTHROPIC_API_KEY ?? '',
-    );
-    return customerKey;
-  } catch {
-    return process.env.EXPO_PUBLIC_ANTHROPIC_API_KEY ?? '';
-  }
-};
 
 /** True once the app owner has deployed backend/managed-ai-proxy and set the env vars. */
 const managedAIAvailable = (): boolean => {
@@ -52,47 +38,26 @@ const askViaManagedProxy = async (userPrompt: string, systemPrompt?: string, max
   return block.text.trim();
 };
 
+/**
+ * Ask the AI layer. Despite the historical name, this now routes through
+ * the multi-provider registry in aiProviders.ts: any configured chat
+ * provider (Claude, OpenAI, Gemini, Groq, Mistral, DeepSeek, Cohere,
+ * Hugging Face) can answer, in priority order, with the PHI managed
+ * proxy as the final fallback. Existing callers keep the same API.
+ */
 export const askClaude = async (
   userPrompt: string,
   systemPrompt?: string,
   maxTokens = 512,
 ): Promise<string> => {
-  const apiKey = getApiKey();
-
-  if (!apiKey) {
+  try {
+    return await askAI(userPrompt, systemPrompt, maxTokens);
+  } catch (error) {
     if (managedAIAvailable()) {
       return askViaManagedProxy(userPrompt, systemPrompt, maxTokens);
     }
-    throw new Error('No Claude API key set. Add your free API key in Settings to unlock AI features.');
+    throw error;
   }
-
-  const response = await fetch(`${ANTHROPIC_BASE}/messages`, {
-    method: 'POST',
-    headers: {
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: PHI_MODEL,
-      max_tokens: maxTokens,
-      messages: [{ role: 'user', content: userPrompt }],
-      ...(systemPrompt ? { system: systemPrompt } : {}),
-    }),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Claude API ${response.status}: ${errorText}`);
-  }
-
-  const data = await response.json() as {
-    content: Array<{ type: string; text: string }>;
-  };
-
-  const block = data.content.find((b) => b.type === 'text');
-  if (!block) throw new Error('No text content in Claude response.');
-  return block.text.trim();
 };
 
 export const askClaudeJSON = async <T>(
@@ -106,4 +71,4 @@ export const askClaudeJSON = async <T>(
   return JSON.parse(jsonStr) as T;
 };
 
-export const isClaudeConfigured = (): boolean => Boolean(getApiKey()) || managedAIAvailable();
+export const isClaudeConfigured = (): boolean => isAIConfigured() || managedAIAvailable();

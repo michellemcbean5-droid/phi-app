@@ -105,14 +105,14 @@ export default function AICommandCenterScreen() {
           />
         </View>
 
-        <TouchableOpacity onPress={() => setExplainerVisible(true)}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => setExplainerVisible(true)}>
           <Animated.View style={[styles.aiChip, { transform: [{ scale: pulseAnim }] }]}>
-            <Text style={styles.aiChipText}>{aiPowered ? '🤖 Claude AI' : '📋 How this works'}</Text>
+            <Text style={styles.aiChipText}>{aiPowered ? '🤖 AI Online' : '📋 How this works'}</Text>
           </Animated.View>
         </TouchableOpacity>
 
         {!aiPowered && (
-          <TouchableOpacity style={styles.noKeyBanner} onPress={() => navigation.navigate('APIKeys')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.noKeyBanner} onPress={() => navigation.navigate('APIKeys')}>
             <Ionicons name="key-outline" size={18} color={CARTOON_COLORS.charcoal} />
             <Text style={styles.noKeyBannerText}>
               Workers are running on standard logic. Add a free API key to unlock full AI reasoning →
@@ -205,7 +205,7 @@ export default function AICommandCenterScreen() {
               </View>
             </View>
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={worker.status === 'active' ? styles.stopButton : styles.startButton}
               onPress={() => (worker.status === 'active' ? stopWorker(worker.id) : startWorker(worker.id))}
             >
@@ -223,7 +223,7 @@ export default function AICommandCenterScreen() {
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>How the AI Workers Work</Text>
-              <TouchableOpacity onPress={() => setExplainerVisible(false)}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close how the AI workers work" onPress={() => setExplainerVisible(false)}>
                 <Ionicons name="close" size={24} color="#FFFFFF" />
               </TouchableOpacity>
             </View>

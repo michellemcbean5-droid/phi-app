@@ -92,7 +92,7 @@ export default function BouncyButton({
   }));
 
   return (
-    <Pressable
+    <Pressable accessibilityRole="button"
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       onPress={onPress}

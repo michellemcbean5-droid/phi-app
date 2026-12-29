@@ -35,7 +35,7 @@ export default function GameButton({ label, onPress, variant = 'blue', icon, sub
   const edgeHeight = pressAnim.interpolate({ inputRange: [0, 1], outputRange: [5, 0] });
 
   return (
-    <Pressable
+    <Pressable accessibilityRole="button"
       onPress={onPress}
       onPressIn={() => animateTo(1)}
       onPressOut={() => animateTo(0)}

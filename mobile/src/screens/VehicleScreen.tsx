@@ -48,7 +48,7 @@ export default function VehicleScreen() {
           <Text style={styles.fleetLabel}>
             {vehicles.length} of {truckLimit === Number.POSITIVE_INFINITY ? '∞' : truckLimit} trucks/vans
           </Text>
-          <TouchableOpacity style={styles.addButton} onPress={handleAddVehicle}>
+          <TouchableOpacity accessibilityRole="button" style={styles.addButton} onPress={handleAddVehicle}>
             <Ionicons name="add" size={18} color={PHI_COLORS.charcoalBlack} />
             <Text style={styles.addButtonText}>Add Vehicle</Text>
           </TouchableOpacity>
@@ -59,7 +59,7 @@ export default function VehicleScreen() {
             <View style={styles.cardHeaderRow}>
               <Text style={styles.title}>{vehicle.make || vehicle.model ? `${vehicle.make} ${vehicle.model}`.trim() : `Vehicle ${index + 1}`}</Text>
               {vehicles.length > 1 && (
-                <TouchableOpacity onPress={() => removeVehicle(vehicle.id)}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Remove vehicle ${index + 1}`} onPress={() => removeVehicle(vehicle.id)}>
                   <Ionicons name="trash-outline" size={18} color="#FF5252" />
                 </TouchableOpacity>
               )}

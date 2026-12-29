@@ -7,6 +7,14 @@ import { create } from 'zustand';
 
 export interface CustomerAPIKeys {
   anthropicKey: string;
+  openaiKey: string;
+  googleAiKey: string;
+  groqKey: string;
+  mistralKey: string;
+  deepseekKey: string;
+  cohereKey: string;
+  huggingfaceKey: string;
+  openWeatherKey: string;
   orsKey: string;
   eiaKey: string;
   stripeKey: string;
@@ -19,6 +27,14 @@ const STORE_KEY = 'phi_customer_api_keys';
 
 const EMPTY_KEYS: CustomerAPIKeys = {
   anthropicKey: '',
+  openaiKey: '',
+  googleAiKey: '',
+  groqKey: '',
+  mistralKey: '',
+  deepseekKey: '',
+  cohereKey: '',
+  huggingfaceKey: '',
+  openWeatherKey: '',
   orsKey: '',
   eiaKey: '',
   stripeKey: '',

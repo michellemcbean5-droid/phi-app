@@ -78,7 +78,7 @@ export default function ProfileScreen() {
         </View>
 
         {menuItems.map((item) => (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             key={item.label}
             style={styles.menuRow}
             onPress={() => {

@@ -60,7 +60,7 @@ export default function TruckStopFinderScreen() {
 
       <View style={styles.filterRow}>
         {kinds.map((k) => (
-          <TouchableOpacity key={k} style={[styles.chip, filter === k && styles.chipActive]} onPress={() => setFilter(k)}>
+          <TouchableOpacity accessibilityRole="button" key={k} style={[styles.chip, filter === k && styles.chipActive]} onPress={() => setFilter(k)}>
             <Text style={[styles.chipText, filter === k && styles.chipTextActive]}>{k}</Text>
           </TouchableOpacity>
         ))}
@@ -74,7 +74,7 @@ export default function TruckStopFinderScreen() {
       ) : errored ? (
         <View style={styles.center}>
           <Text style={styles.centerText}>Enable location access to find nearby truck stops and parking.</Text>
-          <TouchableOpacity style={styles.retryButton} onPress={() => void load()}>
+          <TouchableOpacity accessibilityRole="button" style={styles.retryButton} onPress={() => void load()}>
             <Text style={styles.retryButtonText}>Try Again</Text>
           </TouchableOpacity>
         </View>
@@ -90,7 +90,7 @@ export default function TruckStopFinderScreen() {
           onRefresh={() => void load()}
           refreshing={loading}
           renderItem={({ item }) => (
-            <TouchableOpacity style={styles.row} onPress={() => openInMaps(item)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.row} onPress={() => openInMaps(item)}>
               <Ionicons name={KIND_ICONS[item.kind]} size={22} color={KIND_COLORS[item.kind]} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.rowName}>{item.name}</Text>

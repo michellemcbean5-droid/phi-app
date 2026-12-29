@@ -19,23 +19,31 @@ const HINT_CODES = [
 
 export default function PromoCodeScreen() {
   const [input, setInput] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [burstSeq, setBurstSeq] = useState(0);
   const { applyPromoCode, activeTier, paymentStatus, daysRemaining, isTrialActive } = usePromoStore();
 
   const handleRedeem = async (): Promise<void> => {
-    if (!input.trim()) {
-      Alert.alert('Enter a code', 'Type your promo code above.');
+    // Normalize pasted codes: drivers often paste codes with spaces or dashes.
+    const normalized = input.replace(/[\s-]/g, '').toUpperCase();
+    if (!normalized) {
+      setError('Enter a code first — type or tap one of the codes below.');
       return;
     }
+    if (normalized.length < 4) {
+      setError('That code looks too short. Check it and try again.');
+      return;
+    }
+    setError(null);
     setLoading(true);
     await new Promise((r) => setTimeout(r, 600));
-    const result = applyPromoCode(input);
+    const result = applyPromoCode(normalized);
     setLoading(false);
 
     if ('error' in result) {
-      Alert.alert('Invalid Code', result.error);
+      setError(result.error);
     } else {
       setInput('');
       setConfettiTrigger((prev) => prev + 1);
@@ -73,12 +81,18 @@ export default function PromoCodeScreen() {
             <TextInput
               style={styles.codeInput}
               value={input}
-              onChangeText={(t) => setInput(t.toUpperCase())}
+              onChangeText={(t) => { setInput(t.toUpperCase()); if (error) setError(null); }}
               placeholder="e.g. PHIFREE30"
               placeholderTextColor="#7F8FB3"
               autoCapitalize="characters"
               autoCorrect={false}
+              accessibilityLabel="Promo code"
+              returnKeyType="done"
+              onSubmitEditing={() => void handleRedeem()}
             />
+            {error && (
+              <Text style={styles.errorText} accessibilityLiveRegion="polite">{error}</Text>
+            )}
             <BouncyButton
               label={loading ? 'Checking...' : 'Redeem Code'}
               onPress={() => void handleRedeem()}
@@ -94,10 +108,11 @@ export default function PromoCodeScreen() {
             <Text style={styles.sectionTitle}>Available Promo Codes</Text>
             <Text style={styles.hintNote}>Share these with friends or use one yourself:</Text>
             {HINT_CODES.map((item) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
+                accessibilityLabel={`Use promo code ${item.code}: ${item.benefit}`}
                 key={item.code}
                 style={styles.hintRow}
-                onPress={() => setInput(item.code)}
+                onPress={() => { setInput(item.code); setError(null); }}
               >
                 <View>
                   <Text style={styles.hintCode}>{item.code}</Text>
@@ -144,6 +159,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: PHI_COLORS.card, borderRadius: 18, padding: 18, gap: 12 },
   sectionTitle: { color: PHI_COLORS.white, fontSize: 18, fontWeight: '800' },
   hintNote: { color: '#A8B7D8', fontSize: 12 },
+  errorText: { color: '#FF8A80', fontSize: 13, fontWeight: '600' },
   codeInput: {
     backgroundColor: '#132B52',
     borderRadius: 14,

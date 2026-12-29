@@ -82,7 +82,7 @@ export default function MessageThreadScreen() {
             placeholderTextColor="#7F9FCC"
             multiline
           />
-          <TouchableOpacity style={styles.sendButton} onPress={handleSend}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.sendButton} onPress={handleSend}>
             <Ionicons name="send" size={20} color={PHI_COLORS.charcoalBlack} />
           </TouchableOpacity>
         </View>

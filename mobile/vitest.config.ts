@@ -18,6 +18,7 @@ export default defineConfig({
       { find: /^react-native$/, replacement: mock('reactNative.ts') },
       { find: /^@stripe\/stripe-react-native$/, replacement: mock('stripeReactNative.ts') },
       { find: /^expo-constants$/, replacement: mock('expoConstants.ts') },
+      { find: /^expo-secure-store$/, replacement: mock('expoSecureStore.ts') },
     ],
   },
 });

@@ -65,7 +65,7 @@ export default function SupportChatScreen() {
             messages.length <= 1 ? (
               <View style={styles.suggestionWrap}>
                 {SUGGESTIONS.map((s) => (
-                  <TouchableOpacity key={s} style={styles.suggestionChip} onPress={() => handleSend(s)}>
+                  <TouchableOpacity accessibilityRole="button" key={s} style={styles.suggestionChip} onPress={() => handleSend(s)}>
                     <Text style={styles.suggestionText}>{s}</Text>
                   </TouchableOpacity>
                 ))}
@@ -74,7 +74,7 @@ export default function SupportChatScreen() {
           }
         />
         {thinking ? <Text style={styles.typingText}>Michelle is typing...</Text> : null}
-        <TouchableOpacity style={styles.contactRow} onPress={handleContactHuman}>
+        <TouchableOpacity accessibilityRole="button" style={styles.contactRow} onPress={handleContactHuman}>
           <Ionicons name="mail-outline" size={16} color={PHI_COLORS.sunshineYellow} />
           <Text style={styles.contactText}>Contact a human</Text>
         </TouchableOpacity>
@@ -88,7 +88,7 @@ export default function SupportChatScreen() {
             onSubmitEditing={() => handleSend()}
             returnKeyType="send"
           />
-          <TouchableOpacity style={styles.sendButton} onPress={() => handleSend()}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" style={styles.sendButton} onPress={() => handleSend()}>
             <Ionicons name="send" size={20} color={PHI_COLORS.charcoalBlack} />
           </TouchableOpacity>
         </View>

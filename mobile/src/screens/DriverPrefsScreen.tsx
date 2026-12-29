@@ -75,7 +75,7 @@ export default function DriverPrefsScreen() {
           <Text style={styles.sectionTitle}>🚛 Equipment Type</Text>
           <View style={styles.chipRow}>
             {EQUIPMENT_OPTIONS.map((eq) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={eq}
                 style={[styles.chip, prefs.equipmentType === eq && styles.chipActive]}
                 onPress={() => updatePref('equipmentType', eq)}
@@ -93,7 +93,7 @@ export default function DriverPrefsScreen() {
           <Text style={styles.fieldLabel}>Minimum RPM (AI won't book below this)</Text>
           <View style={styles.rpmRow}>
             {[2.00, 2.50, 2.75, 3.00, 3.25, 3.50].map((rpm) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={rpm}
                 style={[styles.chip, prefs.minRPM === rpm && styles.chipActive]}
                 onPress={() => updatePref('minRPM', rpm)}
@@ -106,7 +106,7 @@ export default function DriverPrefsScreen() {
           <Text style={styles.fieldLabel}>Auto-Book RPM Trigger (AI books automatically above this)</Text>
           <View style={styles.rpmRow}>
             {[2.75, 3.00, 3.25, 3.50, 3.75, 4.00].map((rpm) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={rpm}
                 style={[styles.chip, prefs.autoBookMinRPM === rpm && styles.chipActive]}
                 onPress={() => updatePref('autoBookMinRPM', rpm)}
@@ -119,7 +119,7 @@ export default function DriverPrefsScreen() {
           <Text style={styles.fieldLabel}>Min Broker Rating</Text>
           <View style={styles.rpmRow}>
             {[3.5, 4.0, 4.2, 4.5, 4.8].map((rating) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={rating}
                 style={[styles.chip, prefs.minBrokerRating === rating && styles.chipActive]}
                 onPress={() => updatePref('minBrokerRating', rating)}
@@ -190,7 +190,7 @@ export default function DriverPrefsScreen() {
               const preferred = prefs.preferredStates.includes(state);
               const avoided = prefs.avoidStates.includes(state);
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={state}
                   style={[
                     styles.stateChip,
@@ -218,7 +218,7 @@ export default function DriverPrefsScreen() {
           <Text style={styles.helpText}>Alert me when drive hours drop below:</Text>
           <View style={styles.rpmRow}>
             {[1, 2, 3, 4].map((h) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={h}
                 style={[styles.chip, prefs.hosWarningThresholdHours === h && styles.chipActive]}
                 onPress={() => updatePref('hosWarningThresholdHours', h)}

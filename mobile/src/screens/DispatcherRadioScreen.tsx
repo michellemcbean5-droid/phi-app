@@ -85,7 +85,7 @@ export default function DispatcherRadioScreen() {
             onSubmitEditing={handleKeyUp}
             returnKeyType="send"
           />
-          <TouchableOpacity style={styles.pttButton} onPress={handleKeyUp}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send radio message" style={styles.pttButton} onPress={handleKeyUp}>
             <Ionicons name="radio" size={24} color={PHI_COLORS.charcoalBlack} />
           </TouchableOpacity>
         </View>

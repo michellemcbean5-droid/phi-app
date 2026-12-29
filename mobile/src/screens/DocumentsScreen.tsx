@@ -139,7 +139,7 @@ export default function DocumentsScreen() {
         </View>
 
         {/* One-Tap Payday */}
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[styles.paydayCard, invoiceSent && styles.paydayCardSent]}
           onPress={handleOneTapPayday}
           disabled={processingPOD}
@@ -169,7 +169,7 @@ export default function DocumentsScreen() {
         {/* Quick Upload Buttons */}
         <View style={styles.uploadGrid}>
           {(['Bill of Lading', 'Rate Confirmation', 'Insurance Doc', 'IFTA Report'] as const).map((type) => (
-            <TouchableOpacity key={type} style={styles.uploadChip} onPress={() => handleUpload(type)}>
+            <TouchableOpacity accessibilityRole="button" key={type} style={styles.uploadChip} onPress={() => handleUpload(type)}>
               <Ionicons name="cloud-upload-outline" size={16} color={PHI_COLORS.sunshineYellow} />
               <Text style={styles.uploadChipText}>{type}</Text>
             </TouchableOpacity>

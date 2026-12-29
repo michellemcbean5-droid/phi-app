@@ -132,6 +132,10 @@ export default function LoadsScreen() {
       <FlatList
         data={loadBoard}
         keyExtractor={(item) => item.id}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={7}
+        removeClippedSubviews
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refreshLoads()} tintColor={PHI_COLORS.sunshineYellow} />}
         ListEmptyComponent={
@@ -153,7 +157,7 @@ export default function LoadsScreen() {
             </View>
             <View style={styles.controlRow}>
               {SCORE_FILTERS.map((f) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={f}
                   style={[styles.chip, filter === f && styles.chipActive]}
                   onPress={() => setFilter(f)}
@@ -165,7 +169,7 @@ export default function LoadsScreen() {
             <View style={styles.controlRow}>
               <Text style={styles.sortLabel}>Sort:</Text>
               {SORT_OPTIONS.map((opt) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={opt.value}
                   style={[styles.chip, sortBy === opt.value && styles.chipActive]}
                   onPress={() => setSortBy(opt.value)}
@@ -180,7 +184,7 @@ export default function LoadsScreen() {
           const loadScore = scoreLoad(item);
           return (
             <StaggeredEntrance index={index}>
-            <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('LoadDetails', { loadId: item.id })}>
+            <TouchableOpacity accessibilityRole="button" style={styles.card} onPress={() => navigation.navigate('LoadDetails', { loadId: item.id })}>
               <View style={styles.cardHeader}>
                 <Text style={styles.loadId}>{item.id}</Text>
                 <View style={[styles.scoreBadge, loadScore === 'Diamond' ? styles.diamondBadge : loadScore === 'Gold' ? styles.goldBadge : styles.standardBadge]}>

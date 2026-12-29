@@ -99,13 +99,17 @@ export default function LoadingScreen() {
           >
             <Text style={styles.truckEmoji}>🚛</Text>
           </Animated.View>
-          <View style={styles.track}>
+          <View
+            style={styles.track}
+            accessibilityRole="progressbar"
+            accessibilityLabel="Loading Prince Haul Intelligence"
+          >
             <Animated.View style={[styles.fill, { width: barWidth }]} />
           </View>
         </View>
 
         {/* Loading Text */}
-        <Text style={styles.loadingText}>{loadingText}</Text>
+        <Text style={styles.loadingText} accessibilityLiveRegion="polite">{loadingText}</Text>
       </View>
     </LinearGradient>
   );

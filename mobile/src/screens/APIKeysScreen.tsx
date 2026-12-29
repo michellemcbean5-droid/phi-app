@@ -28,9 +28,73 @@ const KEY_FIELDS: KeyField[] = [
     field: 'anthropicKey',
     label: 'Claude AI (Anthropic)',
     placeholder: 'sk-ant-api03-...',
-    helpText: 'Powers all 10 AI workers. Free $5 credit on signup.',
+    helpText: 'Primary AI brain for the AI workers. Free $5 credit on signup. Any one AI key below unlocks the AI features.',
     signupUrl: 'console.anthropic.com',
-    required: true,
+    required: false,
+  },
+  {
+    field: 'openaiKey',
+    label: 'OpenAI (ChatGPT)',
+    placeholder: '<redacted>',
+    helpText: 'Backup AI brain if Claude is unavailable. Usage-based pricing.',
+    signupUrl: 'platform.openai.com',
+    required: false,
+  },
+  {
+    field: 'googleAiKey',
+    label: 'Google Gemini AI',
+    placeholder: 'AIza...',
+    helpText: 'Backup AI brain. Generous free tier from Google AI Studio.',
+    signupUrl: 'aistudio.google.com',
+    required: false,
+  },
+  {
+    field: 'groqKey',
+    label: 'Groq (Fast AI)',
+    placeholder: 'gsk_...',
+    helpText: 'Backup AI brain. Very fast and free to start.',
+    signupUrl: 'console.groq.com',
+    required: false,
+  },
+  {
+    field: 'mistralKey',
+    label: 'Mistral AI',
+    placeholder: 'mistral key...',
+    helpText: 'Backup AI brain from Mistral. Free tier available.',
+    signupUrl: 'console.mistral.ai',
+    required: false,
+  },
+  {
+    field: 'deepseekKey',
+    label: 'DeepSeek AI',
+    placeholder: 'sk-...',
+    helpText: 'Backup AI brain. Very low-cost usage pricing.',
+    signupUrl: 'platform.deepseek.com',
+    required: false,
+  },
+  {
+    field: 'cohereKey',
+    label: 'Cohere AI',
+    placeholder: 'cohere key...',
+    helpText: 'Backup AI brain. Free trial tier available.',
+    signupUrl: 'dashboard.cohere.com',
+    required: false,
+  },
+  {
+    field: 'huggingfaceKey',
+    label: 'Hugging Face',
+    placeholder: 'hf_...',
+    helpText: 'Backup AI brain running open-source models. Free tier available.',
+    signupUrl: 'huggingface.co/settings/tokens',
+    required: false,
+  },
+  {
+    field: 'openWeatherKey',
+    label: 'OpenWeather (Trip Weather)',
+    placeholder: 'openweather key...',
+    helpText: 'Live weather at pickup and destination for trip planning. Free: 1,000 calls/day.',
+    signupUrl: 'openweathermap.org/api',
+    required: false,
   },
   {
     field: 'orsKey',
@@ -81,11 +145,23 @@ export default function APIKeysScreen() {
   }, [keys]);
 
   const handleSave = async (field: keyof CustomerAPIKeys): Promise<void> => {
+    const candidate = values[field].trim();
+    // Empty is allowed (it clears the key). Anything else must look like a
+    // real key: no spaces and a sane minimum length.
+    if (candidate && (/\s/.test(candidate) || candidate.length < 8)) {
+      Alert.alert(
+        'That key looks incomplete',
+        'API keys have no spaces and are usually much longer. Check for missing characters, or clear the field to remove the key.',
+      );
+      return;
+    }
     setSaving((s) => ({ ...s, [field]: true }));
     await saveKey(field, values[field]);
     setSaving((s) => ({ ...s, [field]: false }));
     Alert.alert('Saved', 'API key saved securely on your device.');
   };
+
+  const configuredCount = KEY_FIELDS.filter((kf) => Boolean(values[kf.field]?.trim())).length;
 
   const handleClearAll = (): void => {
     Alert.alert(
@@ -125,6 +201,11 @@ export default function APIKeysScreen() {
               Enter your own free API keys below. PHI uses your accounts so you stay on free tiers.
               Keys are stored encrypted on your device — never sent to PHI servers.
             </Text>
+            <Text style={styles.infoText}>
+              {configuredCount} of {KEY_FIELDS.length} services configured. PHI tries your AI
+              providers in order — Claude first, then OpenAI, Gemini, Groq, Mistral, DeepSeek,
+              Cohere, and Hugging Face — so one working key is enough and backups add reliability.
+            </Text>
           </View>
 
           {KEY_FIELDS.map((kf) => {
@@ -158,7 +239,8 @@ export default function APIKeysScreen() {
                     autoCorrect={false}
                     autoCapitalize="none"
                   />
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
+                    accessibilityLabel={isVisible ? `Hide ${kf.label} key` : `Show ${kf.label} key`}
                     style={styles.eyeButton}
                     onPress={() => setVisible((v) => ({ ...v, [kf.field]: !isVisible }))}
                   >
@@ -170,7 +252,7 @@ export default function APIKeysScreen() {
                   </TouchableOpacity>
                 </View>
 
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={[styles.saveButton, isSaving && styles.saveButtonDisabled]}
                   onPress={() => void handleSave(kf.field)}
                   disabled={isSaving}
@@ -185,7 +267,7 @@ export default function APIKeysScreen() {
             );
           })}
 
-          <TouchableOpacity style={styles.clearButton} onPress={handleClearAll}>
+          <TouchableOpacity accessibilityRole="button" style={styles.clearButton} onPress={handleClearAll}>
             <Ionicons name="trash-outline" size={18} color="#FF5252" />
             <Text style={styles.clearButtonText}>Clear All Saved Keys</Text>
           </TouchableOpacity>

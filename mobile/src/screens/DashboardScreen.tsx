@@ -145,7 +145,7 @@ export default function DashboardScreen() {
         </Animated.View>
 
         {/* Tier Pill */}
-        <TouchableOpacity style={styles.tierPill} onPress={() => navigation.navigate('Subscription')}>
+        <TouchableOpacity accessibilityRole="button" style={styles.tierPill} onPress={() => navigation.navigate('Subscription')}>
           <LinearGradient
             colors={CARTOON_COLORS.gradientCandy}
             start={{ x: 0, y: 0 }}
@@ -195,7 +195,7 @@ export default function DashboardScreen() {
 
         {/* Driver Tip of the Day */}
         <StaggeredEntrance index={2}>
-        <TouchableOpacity style={styles.tipCard} onPress={() => setTip(getRandomTip(tip))}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Driver tip of the day. Tap for another tip" style={styles.tipCard} onPress={() => setTip(getRandomTip(tip))}>
           <Ionicons name="bulb-outline" size={24} color={CARTOON_COLORS.sunshineYellow} />
           <Text style={styles.tipText}>{tip}</Text>
           <Ionicons name="refresh-outline" size={18} color={CARTOON_COLORS.electricBlue} />
@@ -291,7 +291,7 @@ export default function DashboardScreen() {
               <Text style={styles.workerRowTasks}>{w.tasksToday} tasks</Text>
             </View>
           ))}
-          <TouchableOpacity onPress={() => navigation.navigate('AICommandCenter')}>
+          <TouchableOpacity accessibilityRole="button" onPress={() => navigation.navigate('AICommandCenter')}>
             <Text style={styles.viewAllLink}>View all 10 workers →</Text>
           </TouchableOpacity>
         </View>

@@ -28,7 +28,7 @@ export default function InboxScreen() {
           const lastMessage = item.messages[item.messages.length - 1];
           return (
             <StaggeredEntrance index={index}>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.threadRow}
               onPress={() => navigation.navigate('MessageThread', { threadId: item.id })}
             >

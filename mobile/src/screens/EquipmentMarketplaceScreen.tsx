@@ -97,7 +97,7 @@ export default function EquipmentMarketplaceScreen() {
               placeholderTextColor="#7F8FB3"
               autoCapitalize="none"
             />
-            <TouchableOpacity style={styles.affiliateSaveButton} onPress={() => setAffiliateId(input)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.affiliateSaveButton} onPress={() => setAffiliateId(input)}>
               <Text style={styles.affiliateSaveText}>Save</Text>
             </TouchableOpacity>
           </View>
@@ -115,7 +115,7 @@ export default function EquipmentMarketplaceScreen() {
             </View>
             <Text style={styles.categoryBlurb}>{category.blurb}</Text>
             {category.links.map((link) => (
-              <TouchableOpacity key={link.name} style={styles.linkRow} onPress={() => void handleOpen(link)}>
+              <TouchableOpacity accessibilityRole="button" key={link.name} style={styles.linkRow} onPress={() => void handleOpen(link)}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.linkName}>{link.name}</Text>
                   <Text style={styles.linkDescription}>{link.description}</Text>
